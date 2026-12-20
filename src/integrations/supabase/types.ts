@@ -21,6 +21,7 @@ export type Database = {
           group_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           created_at?: string
@@ -50,6 +51,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           coach_id: string
           created_at?: string
@@ -71,6 +73,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           coach_id: string
@@ -97,6 +100,7 @@ export type Database = {
           status: Database["public"]["Enums"]["invite_status"]
           token: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_by?: string | null
@@ -132,6 +136,7 @@ export type Database = {
           status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           author_id: string
@@ -166,6 +171,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           created_at?: string
@@ -201,6 +207,7 @@ export type Database = {
           read_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           body?: string | null
@@ -247,6 +254,7 @@ export type Database = {
           updated_at: string
           use_bike_hr_zones: boolean
         }
+        ComputedFields: never
         Insert: {
           bike_hr_i1_max?: number | null
           bike_hr_i2_max?: number | null
@@ -314,10 +322,11 @@ export type Database = {
           notes: string | null
           offset_mm: number
           session_date: string
-          shots: Json
+          shots: NonNullable<Json>
           shots_count: number | null
           stance: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           author_id: string
@@ -328,16 +337,16 @@ export type Database = {
           clicks_vertical?: number
           clock_hour?: number | null
           created_at?: string
-          hits_count?: number | null
+          hits_count?: never
           id?: string
           intensity?: string | null
           item_type?: string
-          misses_count?: number | null
+          misses_count?: never
           notes?: string | null
           offset_mm?: number
           session_date?: string
-          shots: Json
-          shots_count?: number | null
+          shots: NonNullable<Json>
+          shots_count?: never
           stance: string
         }
         Update: {
@@ -350,16 +359,16 @@ export type Database = {
           clicks_vertical?: number
           clock_hour?: number | null
           created_at?: string
-          hits_count?: number | null
+          hits_count?: never
           id?: string
           intensity?: string | null
           item_type?: string
-          misses_count?: number | null
+          misses_count?: never
           notes?: string | null
           offset_mm?: number
           session_date?: string
-          shots?: Json
-          shots_count?: number | null
+          shots?: NonNullable<Json>
+          shots_count?: never
           stance?: string
         }
         Relationships: [
@@ -393,10 +402,11 @@ export type Database = {
           id: string
           notes: string | null
           offset_mm: number
-          shots: Json
+          shots: NonNullable<Json>
           stance: string
           zeroing_date: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           author_id: string
@@ -410,7 +420,7 @@ export type Database = {
           id?: string
           notes?: string | null
           offset_mm?: number
-          shots?: Json
+          shots?: NonNullable<Json>
           stance: string
           zeroing_date?: string
         }
@@ -427,7 +437,7 @@ export type Database = {
           id?: string
           notes?: string | null
           offset_mm?: number
-          shots?: Json
+          shots?: NonNullable<Json>
           stance?: string
           zeroing_date?: string
         }
@@ -444,6 +454,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_token: string
           created_at?: string
@@ -479,6 +490,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string
@@ -517,10 +529,10 @@ export type Database = {
           notes: string | null
           plan_or_real: Database["public"]["Enums"]["plan_real"]
           rpe: number | null
-          segments: Json
+          segments: NonNullable<Json>
           shooting_hits: number | null
           shooting_intensity: string | null
-          shooting_sets: Json
+          shooting_sets: NonNullable<Json>
           shooting_shots: number | null
           slot: Database["public"]["Enums"]["day_slot"]
           sport: Database["public"]["Enums"]["sport_kind"]
@@ -528,6 +540,7 @@ export type Database = {
           updated_at: string
           zone: Database["public"]["Enums"]["intensity_zone"]
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           avg_heart_rate?: number | null
@@ -539,10 +552,10 @@ export type Database = {
           notes?: string | null
           plan_or_real?: Database["public"]["Enums"]["plan_real"]
           rpe?: number | null
-          segments?: Json
+          segments?: NonNullable<Json>
           shooting_hits?: number | null
           shooting_intensity?: string | null
-          shooting_sets?: Json
+          shooting_sets?: NonNullable<Json>
           shooting_shots?: number | null
           slot: Database["public"]["Enums"]["day_slot"]
           sport: Database["public"]["Enums"]["sport_kind"]
@@ -561,10 +574,10 @@ export type Database = {
           notes?: string | null
           plan_or_real?: Database["public"]["Enums"]["plan_real"]
           rpe?: number | null
-          segments?: Json
+          segments?: NonNullable<Json>
           shooting_hits?: number | null
           shooting_intensity?: string | null
-          shooting_sets?: Json
+          shooting_sets?: NonNullable<Json>
           shooting_shots?: number | null
           slot?: Database["public"]["Enums"]["day_slot"]
           sport?: Database["public"]["Enums"]["sport_kind"]
@@ -581,6 +594,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -599,17 +613,18 @@ export type Database = {
         Row: {
           athlete_id: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           iso_week: number
           iso_year: number
           plan_or_real: Database["public"]["Enums"]["plan_real"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           iso_week: number
           iso_year: number
@@ -619,7 +634,7 @@ export type Database = {
         Update: {
           athlete_id?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           iso_week?: number
           iso_year?: number
@@ -656,7 +671,10 @@ export type Database = {
         }[]
       }
       redeem_coach_invite: { Args: { _token: string }; Returns: Json }
-      reload_public_schema_cache: { Args: never; Returns: Json }
+      reload_public_schema_cache: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       shooting_session_hits: {
         Args: { _shots: Json; _stance: string }
         Returns: number
